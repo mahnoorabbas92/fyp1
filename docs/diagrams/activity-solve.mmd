@@ -1,0 +1,26 @@
+flowchart TD
+    A([Start]) --> B[Student picks a practice problem<br/>or writes own question]
+    B --> C{Question valid?}
+    C -- no --> B
+    C -- yes --> D[Show question and worked example]
+    D --> E[Student types next step]
+    E --> F{Readable input?}
+    F -- no --> E2[Show message, nothing saved] --> E
+    F -- yes --> G[SymPy: compare with reference derivative]
+    G --> H{Result}
+    H -- equivalent --> I[Correct or Incomplete]
+    H -- not equivalent --> J[Incorrect: model names mistake type<br/>or Uncertain if not confident]
+    H -- cannot decide --> K[Uncertain]
+    I --> L[Save step and link to earlier steps]
+    J --> L
+    K --> L
+    L --> M[Decide role: first / propagated / independent / follow-on error]
+    M --> N{Next action}
+    N -- another step --> E
+    N -- final answer --> O{Answer correct?}
+    O -- no --> E
+    O -- yes --> P[Mark solved, stop timer]
+    N -- give up --> Q[Mark not solved, show answer]
+    P --> R[Show graphs and email form]
+    Q --> R
+    R --> S([End])

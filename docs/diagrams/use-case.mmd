@@ -1,0 +1,25 @@
+flowchart LR
+    student(["Student"])
+    mail(["Email service<br/>(SMTP)"])
+    subgraph Mathlytic
+        uc1("UC-01 Sign up")
+        uc2("UC-02 Log in / reset password")
+        uc3("UC-03 Manage account")
+        uc4("UC-04 View dashboard and analytics")
+        uc5("UC-05 Choose topic and problem")
+        uc6("Write own question")
+        uc7("UC-07 Solve step by step")
+        uc8("UC-08 Check a step")
+        uc10("UC-10 Submit final answer")
+        uc11("View graphs of f and f'")
+        uc12("View solution history")
+        uc13("Share attempt with a teacher")
+        ex("Study worked example")
+    end
+    student --- uc1 & uc2 & uc3 & uc4 & uc5 & uc6 & uc7 & uc10 & uc12 & uc13
+    uc5 -. include .-> ex
+    uc6 -. include .-> ex
+    uc7 -. include .-> uc8
+    uc10 -. extend .-> uc11
+    uc13 --- mail
+    uc2 --- mail

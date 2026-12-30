@@ -1,0 +1,12 @@
+flowchart TD
+    A([Start]) --> B[Student opens a finished attempt]
+    B --> C[Enter teacher email and optional note]
+    C --> D{Valid email?}
+    D -- no --> C
+    D -- yes --> E{Under 5 emails this hour?}
+    E -- no --> F[Show: try again later] --> Z([End])
+    E -- yes --> G[Build message: steps, feedback, first mistake]
+    G --> H[Attach SVG graph if finished]
+    H --> I[Send by SMTP, Reply-To = student]
+    I --> J[Show confirmation]
+    J --> Z

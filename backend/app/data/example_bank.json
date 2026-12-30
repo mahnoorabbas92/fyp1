@@ -1,0 +1,152 @@
+[
+ {
+  "id": 1,
+  "expression": "x^5",
+  "difficulty": "Easy"
+ },
+ {
+  "id": 2,
+  "expression": "4x^3",
+  "difficulty": "Easy"
+ },
+ {
+  "id": 3,
+  "expression": "x^2 - 6x + 9",
+  "difficulty": "Easy"
+ },
+ {
+  "id": 4,
+  "expression": "7x^4 + 3x",
+  "difficulty": "Easy"
+ },
+ {
+  "id": 5,
+  "expression": "1/x^2",
+  "difficulty": "Easy"
+ },
+ {
+  "id": 6,
+  "expression": "sqrt(x)",
+  "difficulty": "Easy"
+ },
+ {
+  "id": 7,
+  "expression": "sin(x)",
+  "difficulty": "Easy"
+ },
+ {
+  "id": 8,
+  "expression": "e^x",
+  "difficulty": "Easy"
+ },
+ {
+  "id": 9,
+  "expression": "ln(x)",
+  "difficulty": "Easy"
+ },
+ {
+  "id": 10,
+  "expression": "tan(x)",
+  "difficulty": "Easy"
+ },
+ {
+  "id": 11,
+  "expression": "x^2*sin(x)",
+  "difficulty": "Medium"
+ },
+ {
+  "id": 12,
+  "expression": "x*e^x",
+  "difficulty": "Medium"
+ },
+ {
+  "id": 13,
+  "expression": "(x^2+1)(x^3-x)",
+  "difficulty": "Medium"
+ },
+ {
+  "id": 14,
+  "expression": "x*ln(x)",
+  "difficulty": "Medium"
+ },
+ {
+  "id": 15,
+  "expression": "(x^2+1)/(x-1)",
+  "difficulty": "Medium"
+ },
+ {
+  "id": 16,
+  "expression": "sin(x)/x",
+  "difficulty": "Medium"
+ },
+ {
+  "id": 17,
+  "expression": "e^x/x^2",
+  "difficulty": "Medium"
+ },
+ {
+  "id": 18,
+  "expression": "x/(x^2+1)",
+  "difficulty": "Medium"
+ },
+ {
+  "id": 19,
+  "expression": "(3x+1)^5",
+  "difficulty": "Medium"
+ },
+ {
+  "id": 20,
+  "expression": "sin(2x)",
+  "difficulty": "Medium"
+ },
+ {
+  "id": 21,
+  "expression": "e^(x^2)",
+  "difficulty": "Medium"
+ },
+ {
+  "id": 22,
+  "expression": "ln(x^2+1)",
+  "difficulty": "Medium"
+ },
+ {
+  "id": 23,
+  "expression": "sqrt(x^2+1)",
+  "difficulty": "Medium"
+ },
+ {
+  "id": 24,
+  "expression": "cos(x^3)",
+  "difficulty": "Hard"
+ },
+ {
+  "id": 25,
+  "expression": "arctan(x)",
+  "difficulty": "Medium"
+ },
+ {
+  "id": 26,
+  "expression": "x*arctan(x)",
+  "difficulty": "Hard"
+ },
+ {
+  "id": 27,
+  "expression": "e^(2x)*cos(x)",
+  "difficulty": "Hard"
+ },
+ {
+  "id": 28,
+  "expression": "x^2*sin(3x)",
+  "difficulty": "Hard"
+ },
+ {
+  "id": 29,
+  "expression": "sin(x)/(1+cos(x))",
+  "difficulty": "Hard"
+ },
+ {
+  "id": 30,
+  "expression": "ln(sin(x))",
+  "difficulty": "Hard"
+ }
+]

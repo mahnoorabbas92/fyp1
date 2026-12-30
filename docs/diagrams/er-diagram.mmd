@@ -1,0 +1,43 @@
+erDiagram
+    STUDENTS ||--o{ ATTEMPTS : "makes"
+    ATTEMPTS ||--o{ ATTEMPT_STEPS : "contains"
+
+    STUDENTS {
+        int id PK
+        string full_name
+        string email UK
+        string password_hash
+        bool consent_given
+        datetime consent_at
+        int token_version
+        datetime created_at
+        datetime last_login_at
+    }
+    ATTEMPTS {
+        int id PK
+        int student_id FK
+        int problem_id "bank id, or negative for own question"
+        string topic
+        string status "in_progress | solved | not_solved"
+        int active_seconds
+        string question_text "own questions only"
+        int hints_used
+        datetime started_at
+        datetime finished_at
+    }
+    ATTEMPT_STEPS {
+        int id PK
+        int attempt_id FK
+        int position
+        string kind "step | final_answer"
+        string input_text
+        string expression
+        string outcome "correct | incorrect | incomplete | uncertain"
+        string method "symbolic | numerical | none"
+        string error_category
+        float confidence
+        string model_version
+        string link_type "start | continues | same_value"
+        json depends_on "earlier step positions"
+        datetime created_at
+    }
