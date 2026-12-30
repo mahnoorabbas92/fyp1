@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from email_validator import EmailNotValidError, validate_email
 from fastapi import APIRouter, Depends, HTTPException
@@ -13,6 +13,9 @@ from app.models import Student
 from app.schemas.auth import AuthOut, LoginIn, SignUpIn, StudentOut
 
 router = APIRouter(tags=["auth"])
+
+MAX_FAILED_LOGINS = 5
+LOCK_MINUTES = 15
 
 
 def auth_response(student: Student) -> AuthOut:
@@ -55,10 +58,28 @@ def signup(data: SignUpIn, db: Session = Depends(get_db)):
 def login(data: LoginIn, db: Session = Depends(get_db)):
     email = data.email.strip().lower()
     student = db.scalar(select(Student).where(Student.email == email))
+    now = datetime.now(timezone.utc)
+
+    if student and student.locked_until:
+        locked_until = student.locked_until
+        if locked_until.tzinfo is None:
+            locked_until = locked_until.replace(tzinfo=timezone.utc)
+        if locked_until > now:
+            raise HTTPException(status_code=429, detail="Too many failed attempts. Please try again in 15 minutes.")
+        student.failed_logins = 0
+        student.locked_until = None
+
     if student is None or not verify_password(data.password, student.password_hash):
+        if student:
+            student.failed_logins += 1
+            if student.failed_logins >= MAX_FAILED_LOGINS:
+                student.locked_until = now + timedelta(minutes=LOCK_MINUTES)
+            db.commit()
         raise HTTPException(status_code=401, detail="Incorrect email or password.")
 
-    student.last_login_at = datetime.now(timezone.utc)
+    student.failed_logins = 0
+    student.locked_until = None
+    student.last_login_at = now
     db.commit()
     return auth_response(student)
 
